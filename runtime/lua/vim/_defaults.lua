@@ -53,11 +53,11 @@ do
       local mode = vim.fn.mode()
       local chunks = vim.fn.getregion(pos, vpos, { type = mode })
       local esc_chunks = vim
-        .iter(chunks)
-        :map(function(v)
-          return vim.fn.escape(v, [[\]])
-        end)
-        :totable()
+          .iter(chunks)
+          :map(function(v)
+            return vim.fn.escape(v, [[\]])
+          end)
+          :totable()
       local esc_pat = table.concat(esc_chunks, [[\n]])
       if #esc_pat == 0 then
         vim.api.nvim_echo({ { 'E348: No string under cursor' } }, true, { err = true })
@@ -76,10 +76,10 @@ do
         local _, line, col, _ = unpack(pos)
         local _, vline, vcol, _ = unpack(vpos)
         if
-          line > vline
-          or mode == 'v' and line == vline and col > vcol
-          or mode == 'V' and col ~= 1
-          or mode == '\22' and col > vcol
+            line > vline
+            or mode == 'v' and line == vline and col > vcol
+            or mode == 'V' and col ~= 1
+            or mode == '\22' and col > vcol
         then
           count = count + 1
         end
@@ -151,7 +151,7 @@ do
     end
 
     local gx_desc =
-      'Opens filepath or URI under cursor with the system handler (file explorer, web browser, …)'
+    'Opens filepath or URI under cursor with the system handler (file explorer, web browser, …)'
     vim.keymap.set({ 'n' }, 'gx', function()
       for _, url in ipairs(require('vim.ui')._get_urls()) do
         local err = do_open(url)
@@ -162,7 +162,7 @@ do
     end, { desc = gx_desc })
     vim.keymap.set({ 'x' }, 'gx', function()
       local lines =
-        vim.fn.getregion(vim.fn.getpos('.'), vim.fn.getpos('v'), { type = vim.fn.mode() })
+          vim.fn.getregion(vim.fn.getpos('.'), vim.fn.getpos('v'), { type = vim.fn.mode() })
       -- Trim whitespace on each line and concatenate.
       local err = do_open(table.concat(vim.iter(lines):map(vim.trim):totable()))
       if err then
@@ -526,13 +526,15 @@ do
     group = nvim_terminal_augroup,
     desc = 'Treat term:// buffers as terminal buffers',
     nested = true,
-    command = "if !exists('b:term_title')|call jobstart(matchstr(expand(\"<amatch>\"), '\\c\\mterm://\\%(.\\{-}//\\%(\\d\\+:\\)\\?\\)\\?\\zs.*'), {'term': v:true, 'cwd': expand(get(matchlist(expand(\"<amatch>\"), '\\c\\mterm://\\(.\\{-}\\)//'), 1, ''))})",
+    command =
+    "if !exists('b:term_title')|call jobstart(matchstr(expand(\"<amatch>\"), '\\c\\mterm://\\%(.\\{-}//\\%(\\d\\+:\\)\\?\\)\\?\\zs.*'), {'term': v:true, 'cwd': expand(get(matchlist(expand(\"<amatch>\"), '\\c\\mterm://\\(.\\{-}\\)//'), 1, ''))})",
   })
 
   vim.api.nvim_create_autocmd({ 'TermClose' }, {
     group = nvim_terminal_augroup,
     nested = true,
-    desc = 'Automatically close terminal buffers when started with no arguments and exiting without an error',
+    desc =
+    'Automatically close terminal buffers when started with no arguments and exiting without an error',
     callback = function(args)
       if vim.v.event.status ~= 0 then
         return
@@ -809,7 +811,8 @@ do
       local id = vim.api.nvim_create_autocmd('TermResponse', {
         group = group,
         nested = true,
-        desc = "Update the value of 'background' automatically based on the terminal emulator's background color",
+        desc =
+        "Update the value of 'background' automatically based on the terminal emulator's background color",
         callback = function(args)
           local resp = args.data.sequence ---@type string
           local r, g, b = parseosc11(resp)
@@ -916,9 +919,9 @@ do
               end
 
               if
-                tonumber(params[#params - 2]) == r
-                and tonumber(params[#params - 1]) == g
-                and tonumber(params[#params]) == b
+                  tonumber(params[#params - 2]) == r
+                  and tonumber(params[#params - 1]) == g
+                  and tonumber(params[#params]) == b
               then
                 setoption('termguicolors', true)
               end
@@ -1005,6 +1008,6 @@ do
   if vim.fn.executable('rg') == 1 then
     -- Use -uu to make ripgrep not check ignore files/skip dot-files
     vim.o.grepprg = 'rg --vimgrep -uu '
-    vim.o.grepformat = '%f:%l:%c:%m'
+    vim.o.grepformat = '%f:%l:%c:%m,%f:%l:%m,%f'
   end
 end

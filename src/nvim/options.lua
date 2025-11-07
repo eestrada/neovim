@@ -2406,7 +2406,7 @@ local options = {
         'internal',
         'indent-heuristic',
         { 'algorithm:', { 'myers', 'minimal', 'patience', 'histogram' } },
-        { 'inline:', { 'none', 'simple', 'char', 'word' } },
+        { 'inline:',    { 'none', 'simple', 'char', 'word' } },
         'linematch:',
       },
       deny_duplicates = true,
@@ -3892,7 +3892,7 @@ local options = {
         This is a scanf-like string that uses the same format as the
         'errorformat' option: see |errorformat|.
 
-        If ripgrep ('grepprg') is available, this option defaults to `%f:%l:%c:%m`.
+        If ripgrep ('grepprg') is available, this option defaults to `%f:%l:%c:%m,%f:%l:%m,%f`.
       ]=],
       full_name = 'grepformat',
       list = 'onecomma',

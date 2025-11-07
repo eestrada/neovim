@@ -3254,13 +3254,13 @@ A jump table for the options with a short description can be found at |Q_op|.
 	opposite effect of that documented in |:s_g|.
 
 						*'grepformat'* *'gfm'*
-'grepformat' 'gfm'	string	(default "%f:%l:%m,%f:%l%m,%f  %l%m")
+'grepformat' 'gfm'	string	(default "%f:%l:%m,%f:%l%m,%f  %l%m,%f")
 			global or local to buffer |global-local|
 	Format to recognize for the ":grep" command output.
 	This is a scanf-like string that uses the same format as the
 	'errorformat' option: see |errorformat|.
 
-	If ripgrep ('grepprg') is available, this option defaults to `%f:%l:%c:%m`.
+	If ripgrep ('grepprg') is available, this option defaults to `%f:%l:%c:%m,%f:%l:%m,%f`.
 
 						*'grepprg'* *'gp'*
 'grepprg' 'gp'		string	(default see below)
